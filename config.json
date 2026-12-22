@@ -25,6 +25,20 @@
       "meeting_id": "870 2113 9509",
       "zoom_host": "uday@moventai.com",
       "drive_folder_id": "18MJ8QaHtZ-FByMQPbIIn523U963SnSV4"
+    },
+    {
+      "key": "pw-morning",
+      "name": "Playwright Batch 15th Dec morning weekday",
+      "meeting_id": "840 3101 3209",
+      "zoom_host": "uday@moventai.com",
+      "drive_folder_id": "1MRubykEA8NlPnaGHID3GXCtr8ebhHsCJ"
+    },
+    {
+      "key": "pw-evening",
+      "name": "Playwright Batch 15th Dec Eve weekday",
+      "meeting_id": "857 4999 0014",
+      "zoom_host": "uday@moventai.com",
+      "drive_folder_id": "19NtsmTsdYr2MUV8lYnHnxELE3EEK8z1y"
     }
   ]
 }

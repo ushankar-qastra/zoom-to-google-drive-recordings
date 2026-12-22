@@ -14,6 +14,8 @@ Batches (already set in `config.json`):
 | Playwright weekend (`pw-weekend`) | Sat–Sun 10:30 AM | 3:00 PM | 870 2113 9509 | uday@moventai.com | Playwright Batch 17th Oct weekend recordings |
 | Playwright weekday (`pw-weekday`) | Mon, Tue, Thu, Fri 4:30 PM | 7:35 PM | 839 3892 6362 | uday@moventai.com | Playwright Batch 13th Oct weekday recordings |
 | AI/ML (`ai`) | Mon–Fri 7:00 PM | 10:00 PM | 831 5061 5801 | takmogevijay99@gmail.com (Vijay) | AI Batch 5th October Recordings |
+| Playwright morning (`pw-morning`) | 10:00 AM–12:00 PM | 1:30 PM | 840 3101 3209 | uday@moventai.com | Playwright Batch 15th Dec morning weekday recordings |
+| Playwright evening (`pw-evening`) | 7:30–9:30 PM | 11:00 PM | 857 4999 0014 | uday@moventai.com | Playwright Batch 15th Dec Eve weekday recordings |
 
 Each batch's run happens every day at its time; on days without a class it finds nothing. Each run also re-checks the previous 2 days, so if Zoom was still processing a recording, the next run picks it up. To change a time, edit the `cron` lines in `.github/workflows/zoom-to-drive.yml` (times there are UTC = IST − 5:30).
 
@@ -114,13 +116,15 @@ GitHub's own scheduler can start runs hours late or skip them. cron-job.org (fre
 4. Permissions → Repository permissions → **Actions: Read and write**. Nothing else.
 5. Generate, copy the token (starts with `github_pat_`). Keep it only in cron-job.org.
 
-**2. cron-job.org jobs** — sign up at https://cron-job.org, then **Create cronjob** four times:
+**2. cron-job.org jobs** — sign up at https://cron-job.org, then **Create cronjob** once per row:
 
 | Title | Schedule (Asia/Kolkata) | Workflow file | Body |
 |---|---|---|---|
 | Recordings – PW weekend | Every day 15:00 | `zoom-to-drive.yml` | `{"ref":"main","inputs":{"batch":"pw-weekend","dry_run":"false"}}` |
 | Recordings – PW weekday | Every day 19:35 | `zoom-to-drive.yml` | `{"ref":"main","inputs":{"batch":"pw-weekday","dry_run":"false"}}` |
 | Recordings – AI/ML | Every day 22:00 | `zoom-to-drive.yml` | `{"ref":"main","inputs":{"batch":"ai","dry_run":"false"}}` |
+| Recordings – PW morning | Every day 13:30 | `zoom-to-drive.yml` | `{"ref":"main","inputs":{"batch":"pw-morning","dry_run":"false"}}` |
+| Recordings – PW evening | Every day 23:00 | `zoom-to-drive.yml` | `{"ref":"main","inputs":{"batch":"pw-evening","dry_run":"false"}}` |
 | Recordings – weekly summary | Mondays 07:00 | `weekly-summary.yml` | `{"ref":"main","inputs":{"dry_run":"false"}}` |
 
 For each job:

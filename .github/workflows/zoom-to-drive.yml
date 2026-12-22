@@ -4,6 +4,8 @@ name: Zoom recordings to Drive
 #   Playwright weekend  (class 10:30 AM) -> 3:00 PM   = 09:30 UTC
 #   Playwright weekday  (class  4:30 PM) -> 7:35 PM   = 14:05 UTC
 #   AI/ML               (class  7:00 PM) -> 10:00 PM  = 16:30 UTC
+#   Playwright morning  (class 10:00 AM) -> 1:30 PM   = 08:00 UTC  (15 Dec batch)
+#   Playwright evening  (class  7:30 PM) -> 11:00 PM  = 17:30 UTC  (15 Dec batch)
 # The exact-time trigger comes from cron-job.org (see README, "Exact timing").
 # These GitHub schedules stay as a backup: GitHub may start them late or skip them.
 # Runs every day; on days without a class it finds nothing and finishes in seconds.
@@ -15,12 +17,14 @@ on:
     - cron: "30 9 * * *"
     - cron: "5 14 * * *"
     - cron: "30 16 * * *"
+    - cron: "0 8 * * *"
+    - cron: "30 17 * * *"
   workflow_dispatch:
     inputs:
       batch:
         description: "Which batch"
         type: choice
-        options: [all, ai, pw-weekday, pw-weekend]
+        options: [all, ai, pw-weekday, pw-weekend, pw-morning, pw-evening]
         default: all
       dry_run:
         description: "Dry run (only list what would be copied)"
@@ -39,6 +43,8 @@ jobs:
         || github.event.schedule == '30 9 * * *' && 'pw-weekend'
         || github.event.schedule == '5 14 * * *' && 'pw-weekday'
         || github.event.schedule == '30 16 * * *' && 'ai'
+        || github.event.schedule == '0 8 * * *' && 'pw-morning'
+        || github.event.schedule == '30 17 * * *' && 'pw-evening'
         || 'all' }}
       cancel-in-progress: false
     steps:
@@ -54,6 +60,8 @@ jobs:
              || github.event.schedule == '30 9 * * *' && 'pw-weekend'
              || github.event.schedule == '5 14 * * *' && 'pw-weekday'
              || github.event.schedule == '30 16 * * *' && 'ai'
+             || github.event.schedule == '0 8 * * *' && 'pw-morning'
+             || github.event.schedule == '30 17 * * *' && 'pw-evening'
              || 'all' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           ZOOM_ACCOUNT_ID: ${{ secrets.ZOOM_ACCOUNT_ID }}
